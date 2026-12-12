@@ -1,0 +1,12 @@
+### SARA CONTI
+Titolo: Senior Software Engineer
+Email: sara.conti@devstudio.io
+Telefono: +39 347 1122334
+Data di nascita: 19/02/1991
+Città: Torino, Italia
+
+### PROFILO PROFESSIONALE
+Software Engineer full-stack con 7 anni di esperienza nello sviluppo di applicazioni web scalabili e architetture a microservizi. Appassionata di clean code, automazione delle pipeline di rilascio e ottimizzazione delle prestazioni lato backend.
+
+### COMPETENZE
+Python, JavaScript/TypeScript, React, Node.js, FastAPI, Docker e Kubernetes, Database relazionali e NoSQL (PostgreSQL, MongoDB), Git, CI/CD, Architetture REST e GraphQL.

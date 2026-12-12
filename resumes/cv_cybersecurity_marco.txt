@@ -1,0 +1,12 @@
+### MARCO BELLINI
+Titolo: Cybersecurity Specialist
+Email: marco.bellini@secmail.it
+Telefono: +39 348 9123456
+Data di nascita: 14/05/1992
+Città: Milano, Italia
+
+### PROFILO PROFESSIONALE
+Specialista in sicurezza informatica con 6 anni di esperienza nella protezione di infrastrutture critiche, analisi delle vulnerabilità e risposta agli incidenti (Incident Response). Esperto nella progettazione di architetture Zero Trust e nella conformità alle normative NIS2 e GDPR.
+
+### COMPETENZE
+Penetration Testing, SIEM (Splunk, QRadar), Analisi Malware, Sicurezza Cloud (AWS, Azure), Firewall e IDS/IPS, Gestione vulnerabilità, ISO 27001, Python per automazione security.

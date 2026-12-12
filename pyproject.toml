@@ -1,0 +1,21 @@
+[project]
+name = "selfwork"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "xDamy04",email = "damianofontana27@gmail.com"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "chromadb (>=1.5.9,<2.0.0)",
+    "openai (>=3.68.0,<4.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false

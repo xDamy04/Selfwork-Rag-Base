@@ -3,10 +3,12 @@ import re
 import chromadb
 from dotenv import load_dotenv
 from openai import OpenAI
+from chromadb.utils import embedding_functions
 
+
+#1. LETTURA DEI DOCUMENTI
 load_dotenv()
 client = OpenAI()
-
 
 def estrai_info_con_openai(testo):
     prompt = f"""Estrai le seguenti informazioni dal testo:
@@ -49,4 +51,25 @@ for filename in os.listdir(documents_dir):
                     id += 1
 
 # print(len(documents))
-print(metadatas[0:15])
+# print(metadatas[0:15])
+
+
+#2. OPEN AI EMBEDDINGS
+openai_ef = embedding_functions.OpenAIEmbeddingFunction(
+    api_key = os.getenv("OPENAI_API_KEY"),
+    model_name = "text-embedding-3-small"
+)
+
+chroma_client = chromadb.Client()
+collection = chroma_client.get_or_create_collection(
+    name = "CVs",
+    embedding_function = openai_ef
+)
+
+collection.add(
+    documents = documents,
+    metadatas = metadatas,
+    ids = ids
+)
+
+print(collection.get())

@@ -6,7 +6,7 @@ from openai import OpenAI
 from chromadb.utils import embedding_functions
 
 
-#1. LETTURA DEI DOCUMENTI
+#TODO 1. LETTURA DEI DOCUMENTI
 load_dotenv()
 client = OpenAI()
 
@@ -54,7 +54,7 @@ for filename in os.listdir(documents_dir):
 # print(metadatas[0:15])
 
 
-#2. OPEN AI EMBEDDINGS
+#TODO 2. OPEN AI EMBEDDINGS
 openai_ef = embedding_functions.OpenAIEmbeddingFunction(
     api_key = os.getenv("OPENAI_API_KEY"),
     model_name = "text-embedding-3-small"
@@ -72,4 +72,46 @@ collection.add(
     ids = ids
 )
 
-print(collection.get())
+# print(collection.get())
+
+
+#? VECTOR SIMILARITY
+# user_question = "mi serve qualcuno per promuovere il mio prodotto"
+user_question = "mi serve qualcuno per mettere in sicurezza il mio sito web"
+
+results = collection.query(
+    query_texts=[user_question],
+    n_results = 1
+)
+
+# print(results)
+
+
+#? PROMPT CON IL CONTESTO
+context = f"CONTESTO: nome file {results['metadatas'][0][0]['source']} ecco il paragrafo piu' significativo: {results['documents'][0][0]} ricorda sempre di menzionare il candidato all'inizio e i dati personali alla fine per il contatto, ti lascio tutto qui: {results['metadatas'][0][0]['info']}"
+
+# print(context)
+
+prompt = f"""Dato il seguente contesto {context} rispondi alla domanda dell'utente {user_question} 
+spiegando che nel file individuato c'e' il profilo piu' adatto. 
+Argomenta la scelta utilizzando il contenuto del testo individuato nel contesto
+"""
+
+# print(prompt)
+
+
+#TODO 3. UTILIZZIAMO IL MODELLO DI LINGUAGGIO
+completion = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {
+            "role": "developer", # prima si chiamava "system" prompt
+            "content": "Sei un assistente HR, specializzato nella ricerca di profili professionali"},
+        {
+            "role": "user",
+            "content": prompt
+        }
+    ]
+)
+
+print(completion.choices[0].message.content)
